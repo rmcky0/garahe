@@ -1,122 +1,92 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { clearGarageData, listVehicles } from './data/local/garageRepository';
+import { useLocalQuery } from './data/local/useLocalQuery';
+import { LandingPage } from './features/landing/LandingPage';
+import { OnboardingForm } from './features/onboarding/OnboardingForm';
 
-function App() {
-  const [count, setCount] = useState(0)
+const GarageLayout = lazy(() =>
+  import('./app/layouts/GarageLayout').then((module) => ({
+    default: module.GarageLayout,
+  }))
+);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+function LandingRoute({ hasGarage }: { hasGarage: boolean }) {
+  const navigate = useNavigate();
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  return <LandingPage onGetStarted={() => navigate(hasGarage ? '/dashboard' : '/onboarding')} />;
 }
 
-export default App
+function OnboardingRoute() {
+  const navigate = useNavigate();
+
+  return (
+    <OnboardingForm
+      onComplete={() => navigate('/dashboard', { replace: true })}
+      onBackToLanding={() => navigate('/', { replace: true })}
+    />
+  );
+}
+
+function LegacyGarageRoute() {
+  const { pathname, search } = useLocation();
+  const legacyRoutes: Record<string, string> = {
+    '/garage': '/dashboard',
+    '/garage/maintenance': '/maintenance',
+    '/garage/service-history': '/service',
+    '/garage/guides': '/guide',
+    '/garage/registration': '/registration',
+    '/garage/settings': '/settings',
+  };
+  const componentDetail = pathname.match(/^\/garage\/components\/([^/]+)$/);
+  const destination = componentDetail
+    ? `/maintenance/components/${componentDetail[1]}`
+    : legacyRoutes[pathname] ?? '/dashboard';
+
+  return <Navigate to={`${destination}${search}`} replace />;
+}
+
+export default function App() {
+  const vehicles = useLocalQuery(listVehicles);
+
+  if (vehicles === undefined) {
+    return <LoadingScreen />;
+  }
+
+  const garageElement =
+    vehicles.length === 0 ? (
+      <Navigate to="/" replace />
+    ) : (
+      <Suspense fallback={<LoadingScreen />}>
+        <GarageLayout vehicles={vehicles} onReset={clearGarageData} />
+      </Suspense>
+    );
+
+  return (
+    <Routes>
+      <Route path="/" element={<LandingRoute hasGarage={vehicles.length > 0} />} />
+      <Route path="/onboarding" element={<OnboardingRoute />} />
+      <Route path="/dashboard" element={garageElement} />
+      <Route path="/maintenance" element={garageElement} />
+      <Route path="/maintenance/components/:componentId" element={garageElement} />
+      <Route path="/service" element={garageElement} />
+      <Route path="/guide" element={garageElement} />
+      <Route path="/registration" element={garageElement} />
+      <Route path="/settings" element={garageElement} />
+      <Route path="/garage/*" element={<LegacyGarageRoute />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function LoadingScreen() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#F7F8F5]">
+      <div
+        className="h-8 w-8 animate-spin rounded-full border-2 border-[#DDE3DC] border-t-[#244C3A] motion-reduce:animate-none"
+        role="status"
+        aria-label="Loading your garage"
+      />
+    </main>
+  );
+}

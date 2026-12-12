@@ -1,113 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --bg-main: #F4F6F2;
+    --bg-secondary: #E8ECE7;
+    --color-primary: #244C3A;
+    --color-primary-soft: #315E49;
+    --color-secondary: #303936;
+    --color-accent: #D88A35;
+    --text-main: #252C29;
+    --text-muted: #5F6C64;
+    --surface-glass: rgba(255, 255, 255, 0.54);
+    --surface-solid: rgba(255, 255, 255, 0.88);
+    --surface-border: rgba(255, 255, 255, 0.82);
+    --surface-outline: rgba(63, 83, 69, 0.1);
+    --shadow-soft: 0 14px 36px -22px rgba(24, 52, 39, 0.2);
+    --shadow-float: 0 20px 50px -26px rgba(24, 52, 39, 0.28);
+    --radius-panel: 1.5rem;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    background-color: var(--bg-main);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(36, 76, 58, 0.16), transparent 34rem),
+      radial-gradient(circle at 88% 18%, rgba(216, 138, 53, 0.16), transparent 32rem),
+      radial-gradient(circle at 62% 92%, rgba(38, 132, 81, 0.14), transparent 36rem);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-body {
-  margin: 0;
+.garahe-page-background {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(36, 76, 58, 0.16), transparent 34rem),
+    radial-gradient(circle at 88% 18%, rgba(216, 138, 53, 0.16), transparent 32rem),
+    radial-gradient(circle at 62% 92%, rgba(38, 132, 81, 0.14), transparent 36rem);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.garahe-mist-section {
+  background-color: rgba(232, 236, 231, 0.65);
+  background-image: radial-gradient(ellipse at 85% 0%, rgba(255, 255, 255, 0.6), transparent 34rem);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.garahe-glass-surface {
+  background-color: var(--surface-glass);
+  border-color: var(--surface-border);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75);
+  backdrop-filter: blur(22px) saturate(1.75);
+}
+
+.garahe-soft-panel {
+  background-color: var(--surface-solid);
+  border-color: var(--surface-outline);
+  box-shadow: var(--shadow-soft);
+}
+
+.garahe-floating-panel {
+  background-color: rgba(255, 255, 255, 0.68);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+
+.garahe-vehicle-hero {
+  background-color: var(--color-primary-soft);
+  box-shadow: 0 24px 64px -42px rgba(36, 76, 58, 0.62);
+}
+
+.garahe-sport-title {
+  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.garahe-landing-preview {
+  background-color: rgba(255, 255, 255, 0.58);
+  border-color: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+
+.garahe-hero-image-stage {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.garahe-primary-button {
+  background-color: var(--color-primary-soft);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.garahe-primary-button:hover:not(:disabled) {
+  background-color: var(--color-primary);
+}
+
+.garahe-input {
+  background-color: rgba(255, 255, 255, 0.84);
+  border-color: rgba(75, 96, 80, 0.18);
+  box-shadow: inset 0 1px 2px rgba(36, 56, 42, 0.025);
+}
+
+.garahe-input:focus {
+  background-color: #fff;
+}
+
+.garahe-page-background input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.garahe-page-background textarea {
+  border-color: rgba(75, 96, 80, 0.18);
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.84);
+}
+
+.garahe-page-background input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+.garahe-page-background textarea:focus {
+  background-color: #fff;
+  border-color: rgba(49, 94, 73, 0.58);
+  box-shadow: 0 0 0 3px rgba(49, 94, 73, 0.1);
+}
+
+@keyframes garahe-widget-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+@keyframes garahe-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(22px, 8px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
-p {
-  margin: 0;
+
+@keyframes garahe-toast-icon-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+@keyframes garahe-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.06);
+  }
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.garahe-widget-enter {
+  opacity: 0;
+  animation: garahe-widget-in 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.garahe-toast-enter {
+  animation: garahe-toast-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.garahe-toast-icon-enter {
+  animation: garahe-toast-icon-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.garahe-ambient-blob {
+  animation: garahe-ambient-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garahe-primary-button {
+    transition: none;
+  }
+  .garahe-widget-enter {
+    opacity: 1;
+    animation: none;
+  }
+  .garahe-toast-enter,
+  .garahe-toast-icon-enter {
+    animation: none;
+  }
+  .garahe-ambient-blob {
+    animation: none;
+  }
+}
+
+@keyframes garahe-hero-vehicle-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, 12px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes garahe-hero-text-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes garahe-hero-hud-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes garahe-hero-glow {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.garahe-hero-vehicle-enter {
+  opacity: 0;
+  animation: garahe-hero-vehicle-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+}
+
+.garahe-hero-text-enter {
+  opacity: 0;
+  animation: garahe-hero-text-in 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.garahe-hero-hud-enter {
+  opacity: 0;
+  animation: garahe-hero-hud-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+}
+
+.garahe-hero-spotlight {
+  animation: garahe-hero-glow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garahe-hero-vehicle-enter,
+  .garahe-hero-text-enter,
+  .garahe-hero-hud-enter {
+    opacity: 1;
+    animation: none;
+  }
+  .garahe-hero-spotlight {
+    animation: none;
+  }
 }
